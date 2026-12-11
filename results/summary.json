@@ -1,0 +1,246 @@
+{
+  "data": "SYNTHETIC implied-vol quotes from a known SVI surface + seeded noise (15bp vol); no market data",
+  "quotes": 100,
+  "maturities_years": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "surface_diagnostics": {
+    "per_slice": {
+      "0.25": {
+        "fitted_params": [
+          0.0035703512943814626,
+          0.08053621124887606,
+          -0.5457119055484603,
+          -0.0002721918624095697,
+          0.12633374000090367
+        ],
+        "true_params": [
+          0.004,
+          0.08,
+          -0.55,
+          0.0,
+          0.12
+        ],
+        "vol_rmse_bp_vs_observed": 11.350051838308923,
+        "vol_rmse_bp_vs_true": 4.549064858037409,
+        "vol_max_abs_error_bp_vs_observed": 24.630760331419978,
+        "butterfly_min_g": 0.2387348935228908,
+        "butterfly_violation_fraction": 0.0
+      },
+      "0.5": {
+        "fitted_params": [
+          0.008466716157174684,
+          0.09970600354714436,
+          -0.5026279233145619,
+          0.019784631972045556,
+          0.1451121280404571
+        ],
+        "true_params": [
+          0.008,
+          0.1,
+          -0.5,
+          0.02,
+          0.15
+        ],
+        "vol_rmse_bp_vs_observed": 9.839285003777238,
+        "vol_rmse_bp_vs_true": 4.2237384947784955,
+        "vol_max_abs_error_bp_vs_observed": 27.173512832222023,
+        "butterfly_min_g": 0.2586106624827874,
+        "butterfly_violation_fraction": 0.0
+      },
+      "1.0": {
+        "fitted_params": [
+          0.01350449405784472,
+          0.12169563638836703,
+          -0.44933522778853857,
+          0.027329258896540313,
+          0.1927655555238731
+        ],
+        "true_params": [
+          0.015,
+          0.12,
+          -0.45,
+          0.03,
+          0.18
+        ],
+        "vol_rmse_bp_vs_observed": 11.638838138612728,
+        "vol_rmse_bp_vs_true": 4.079915885914036,
+        "vol_max_abs_error_bp_vs_observed": 27.959028028467504,
+        "butterfly_min_g": 0.27218004086120334,
+        "butterfly_violation_fraction": 0.0
+      },
+      "2.0": {
+        "fitted_params": [
+          0.019090254641198956,
+          0.15012643819844668,
+          -0.38950806172085656,
+          0.03425223950200674,
+          0.2696299218088537
+        ],
+        "true_params": [
+          0.028,
+          0.14,
+          -0.4,
+          0.04,
+          0.22
+        ],
+        "vol_rmse_bp_vs_observed": 7.791904579242646,
+        "vol_rmse_bp_vs_true": 7.886386222343989,
+        "vol_max_abs_error_bp_vs_observed": 17.459827427744877,
+        "butterfly_min_g": 0.289925038322452,
+        "butterfly_violation_fraction": 0.0
+      }
+    },
+    "overall_vol_rmse_bp_vs_observed": 10.269025468693513,
+    "overall_vol_mae_bp_vs_observed": 8.144906154827952,
+    "calendar_min_total_variance_gap": 0.008597127644402862,
+    "calendar_violation_fraction": 0.0,
+    "k_check_range": [
+      -1.0,
+      1.0
+    ]
+  },
+  "deliberately_bad_slice_check": {
+    "params": [
+      0.001,
+      0.6,
+      -0.9,
+      0.0,
+      0.05
+    ],
+    "butterfly_min_g": -1.6039994057131821,
+    "butterfly_violation_fraction": 0.48129675810473815
+  },
+  "hedging_setup": {
+    "position": "short 1 ATM European call, discretely delta-hedged",
+    "S0": 100.0,
+    "K": 100.0,
+    "T_years": 0.5,
+    "r": 0.03,
+    "sigma_imp_atm_from_fitted_surface": 0.21936558616833923,
+    "paths": 20000,
+    "hedge_steps": 126,
+    "cost_bps_of_traded_notional": 1.0
+  },
+  "hedging": {
+    "gbm_matched": {
+      "scenario": "gbm_matched",
+      "sigma_imp": 0.21936558616833923,
+      "sigma_realized_diffusion": 0.21936558616833923,
+      "jump_lambda_per_year": 0.0,
+      "premium": 6.908984249945483,
+      "pnl_mean": -0.04180162334515032,
+      "pnl_sd": 0.4849758557391407,
+      "pnl_q05": -0.8395063791064505,
+      "pnl_es05": -1.1609092505112744,
+      "pnl_min": -3.4584409393612674,
+      "attribution_mean": {
+        "theta_carry": 3.828310005606887,
+        "gamma_convexity": -3.0763007368145185,
+        "vega": 0.0,
+        "financing": -0.7540807344003263,
+        "costs": -0.041094586883378005,
+        "residual": 0.0013644291461881075
+      },
+      "attribution_sd": {
+        "theta_carry": 1.183732323985953,
+        "gamma_convexity": 1.1846998891282046,
+        "vega": 0.0,
+        "financing": 0.352407292047576,
+        "costs": 0.013153611628523043,
+        "residual": 0.07407513151230442
+      },
+      "attribution_identity_max_abs_error": 4.567457523307894e-13
+    },
+    "gbm_high_realized": {
+      "scenario": "gbm_high_realized",
+      "sigma_imp": 0.21936558616833923,
+      "sigma_realized_diffusion": 0.2693655861683392,
+      "jump_lambda_per_year": 0.0,
+      "premium": 6.908984249945483,
+      "pnl_mean": -1.459154282929643,
+      "pnl_sd": 0.8502749545946434,
+      "pnl_q05": -3.056772766412943,
+      "pnl_es05": -3.6153556462390606,
+      "pnl_min": -6.403725877892725,
+      "attribution_mean": {
+        "theta_carry": 3.504332070224425,
+        "gamma_convexity": -4.167924079736002,
+        "vega": 0.0,
+        "financing": -0.7533971801553604,
+        "costs": -0.044676809651578164,
+        "residual": 0.0025117163888745252
+      },
+      "attribution_sd": {
+        "theta_carry": 1.196377618520216,
+        "gamma_convexity": 1.757181543857173,
+        "vega": 0.0,
+        "financing": 0.38094202627763,
+        "costs": 0.01605181860445719,
+        "residual": 0.11218452759406461
+      },
+      "attribution_identity_max_abs_error": 4.0209502394361607e-13
+    },
+    "gbm_vol_leverage": {
+      "scenario": "gbm_vol_leverage",
+      "sigma_imp": 0.21936558616833923,
+      "sigma_realized_diffusion": 0.21936558616833923,
+      "jump_lambda_per_year": 0.0,
+      "premium": 6.908984249945483,
+      "pnl_mean": -0.04110862816149701,
+      "pnl_sd": 0.9115172388150883,
+      "pnl_q05": -1.6339217014006902,
+      "pnl_es05": -2.0715077467165157,
+      "pnl_min": -4.105971147195448,
+      "attribution_mean": {
+        "theta_carry": 4.0571108660954796,
+        "gamma_convexity": -2.9543685620321223,
+        "vega": 0.022573981269202095,
+        "financing": -0.8072006071548007,
+        "costs": -0.040652988422825616,
+        "residual": -0.3185713179164287
+      },
+      "attribution_sd": {
+        "theta_carry": 1.1531714260608,
+        "gamma_convexity": 1.2217644307287947,
+        "vega": 2.040848398916434,
+        "financing": 0.3465777408124133,
+        "costs": 0.014833201866183475,
+        "residual": 0.9459901962489977
+      },
+      "attribution_identity_max_abs_error": 3.0753177782116836e-13
+    },
+    "jump_merton": {
+      "scenario": "jump_merton",
+      "sigma_imp": 0.21936558616833923,
+      "sigma_realized_diffusion": 0.18936558616833923,
+      "jump_lambda_per_year": 4.0,
+      "premium": 6.908984249945483,
+      "pnl_mean": -0.94738569538992,
+      "pnl_sd": 2.1175493825924345,
+      "pnl_q05": -5.1180872189276085,
+      "pnl_es05": -7.220325816803226,
+      "pnl_min": -18.431622199114088,
+      "attribution_mean": {
+        "theta_carry": 3.615554568288337,
+        "gamma_convexity": -3.7233486259912607,
+        "vega": 0.0,
+        "financing": -0.769430754325678,
+        "costs": -0.0366722058176635,
+        "residual": -0.033488677543653096
+      },
+      "attribution_sd": {
+        "theta_carry": 1.235598219798162,
+        "gamma_convexity": 2.3428726758833025,
+        "vega": 0.0,
+        "financing": 0.3655954367197194,
+        "costs": 0.012291262277444917,
+        "residual": 1.1220715009471773
+      },
+      "attribution_identity_max_abs_error": 3.6896874444636296e-13
+    }
+  }
+}
